@@ -1,0 +1,36 @@
+OpenClaw SOP — Local Business Lead OS Build
+This SOP defines the architecture, workflows, integrations, database structure, AI enrichment logic, outreach workflows, and implementation phases for building a production-ready local business lead generation system using Google Places API, Supabase, AI enrichment/scoring, and outreach integrations.
+Core Goal
+Create a production-ready lead generation system for a marketing/SEO company.The system should:1. Pull business data from Google Places API.2. Deduplicate leads.3. Store leads in Supabase.4. Crawl business websites.5. Analyze SEO/website quality.6. Generate AI lead scores.7. Generate personalized outreach angles.8. Allow human review.9. Push approved leads to Smartlead or Instantly.10. Track outreach activity, replies, bounces, and unsubscribes.
+Recommended Tech Stack
+Frontend:- Next.js- Tailwind CSS- shadcn/ui- TypeScriptBackend:- Next.js API routes or Node backend- Supabase Postgres- Supabase Auth- Background jobs (Trigger.dev, BullMQ, Inngest, or Edge Functions)Integrations:- Google Places API- AI enrichment/scoring API- Smartlead API- Instantly API- Optional Twilio integration later
+Main App Sections
+1. Dashboard2. Search Campaigns3. Lead Database4. Lead Detail Pages5. Human Review Queue6. Outreach Queue7. Reporting & Analytics
+Database Tables
+Required tables:- lead_search_campaigns- leads- lead_enrichment- lead_scores- outreach_assets- outreach_status- lead_activity
+Deduplication Logic
+Deduplicate in this order:1. Google Place ID2. Website domain3. Phone number4. Normalized business name + city/stateNormalize domains and business names before comparison.
+Google Places Workflow
+1. Generate multiple search queries.2. Run Places Text Search or Nearby Search.3. Store Place ID and allowed business data.4. Run Place Details for new businesses.5. Save source query and campaign.6. Queue leads for enrichment.
+Website Enrichment Workflow
+For each business website:- Crawl homepage- Crawl service pages- Crawl location pages- Crawl contact/about pages- Extract SEO and conversion information- Identify SEO/content gaps- Save crawl data and scores
+AI Scoring Workflow
+Analyze:- Website quality- Service clarity- Service area targeting- Local SEO opportunity- Content quality- Conversion quality- Blog/content presence- Schema usageReturn structured JSON scores and recommendations.
+Outreach Asset Generation
+Generate:- Personalized first line- Pitch angle- Cold email sequence- Call opener- Voicemail script- Follow-up messagingTone should be:- Helpful- Direct- Specific- Non-spammy
+Human Review Workflow
+Before outreach:- Review generated emails- Approve or reject leads- Edit messaging- Add notes- Mark do-not-contact- Push approved leads to outreach platforms
+Email Outreach Integration
+Integrate:- Smartlead- InstantlyFeatures:- Push leads to campaigns- Sync replies- Sync bounces- Sync unsubscribes- Update statuses in Supabase
+Phone Outreach Workflow
+Do NOT build fully automated AI cold calling in v1.Instead:- Build AI-assisted call queue- Provide call scripts- Log call outcomes- Generate follow-up drafts- Optionally add Twilio click-to-call later
+Compliance Requirements
+Include:- Suppression lists- Unsubscribe tracking- Bounce tracking- Manual approval before outreach- Do-not-contact functionality- Outreach activity logging- Consent tracking if applicable
+MVP Build Phases
+Phase 1:- Lead finder- Database- DeduplicationPhase 2:- Website crawler- AI enrichment/scoringPhase 3:- Outreach asset generation- Human review queuePhase 4:- Smartlead/Instantly integrationsPhase 5:- Calling workflow and optional Twilio integration
+Environment Variables
+NEXT_PUBLIC_SUPABASE_URLNEXT_PUBLIC_SUPABASE_ANON_KEYSUPABASE_SERVICE_ROLE_KEYGOOGLE_PLACES_API_KEYAI_API_KEYSMARTLEAD_API_KEYSMARTLEAD_BASE_URLINSTANTLY_API_KEYINSTANTLY_BASE_URLAPP_BASE_URLWEBHOOK_SECRET
+Final Deliverables
+OpenClaw should deliver:- Full Next.js application- Supabase migrations/schema- API integrations- Admin dashboard- Lead workflows- Enrichment workflows- AI scoring system- Outreach review system- Deployment instructions- README documentation- Error handling and logging
+Recommended System Architecture
+Admin Dashboard    ↓Search Campaign Configuration    ↓Google Places API    ↓Lead Normalization + Deduplication    ↓Supabase Database    ↓Website Crawl + AI Enrichment    ↓AI Scoring + Personalization    ↓Human Review Queue    ↓Smartlead / Instantly    ↓CRM + Reporting
